@@ -1,6 +1,34 @@
 <?php
 
-$versao = '0.1.0';
+session_start();
+
+$versao = '0.2.0';
+
+$palavras = [
+    'COMPUTADOR' => 'Máquina utilizada para processar informações',
+    'INTERNET' => 'Rede mundial de computadores',
+    'SISTEMA' => 'Conjunto de elementos que trabalham juntos',
+    'PROGRAMA' => 'Sequência de instruções executadas pelo computador',
+    'TECLADO' => 'Dispositivo utilizado para digitação',
+    'SERVIDOR' => 'Computador que fornece recursos para outros computadores'
+];
+
+if (!isset($_SESSION['palavra'])) {
+    $palavraSorteada = array_rand($palavras);
+
+    $_SESSION['palavra'] = $palavraSorteada;
+    $_SESSION['dica'] = $palavras[$palavraSorteada];
+}
+
+$palavra = $_SESSION['palavra'];
+$dica = $_SESSION['dica'];
+
+$quantidadeLetras = strlen($palavra);
+
+$palavraOculta = implode(
+    ' ',
+    array_fill(0, $quantidadeLetras, '_')
+);
 
 ?>
 <!DOCTYPE html>
@@ -40,16 +68,27 @@ $versao = '0.1.0';
             </pre>
         </div>
 
+        <p class="dica">
+            <strong>Dica:</strong>
+            <?= htmlspecialchars($dica) ?>
+        </p>
+
         <p class="mensagem">
-            O jogo será iniciado nas próximas versões.
+            A palavra foi sorteada pelo servidor.
         </p>
 
         <p class="palavra">
-            _ _ _ _ _ _ _
+            <?= htmlspecialchars($palavraOculta) ?>
+        </p>
+
+        <p class="quantidade">
+            A palavra possui
+            <strong><?= $quantidadeLetras ?></strong>
+            letras.
         </p>
 
         <button type="button" disabled>
-            Jogar
+            Escolher letra
         </button>
     </section>
 

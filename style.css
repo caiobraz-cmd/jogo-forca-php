@@ -103,3 +103,14 @@ footer {
 
     font-size: 0.85rem;
 }
+.dica {
+    margin-top: 25px;
+
+    color: #475467;
+}
+
+.quantidade {
+    margin-bottom: 25px;
+
+    color: #667085;
+}
