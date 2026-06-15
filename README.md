@@ -18,6 +18,23 @@ Demonstrar o desenvolvimento incremental de uma aplicação utilizando:
 
 ## Versão atual
 
+### v0.3.0 — Tentativas de letras
+
+Nesta versão, o usuário passou a interagir com o jogo por meio de formulários HTML processados pelo PHP.
+
+Funcionalidades presentes:
+
+- teclado com as letras do alfabeto;
+- envio das tentativas pelo método POST;
+- armazenamento das tentativas na sessão;
+- revelação das letras corretas;
+- contagem de tentativas incorretas;
+- bloqueio visual das letras já utilizadas;
+- mensagens de acerto e erro;
+- listagem das letras tentadas.
+
+Cada tentativa é enviada ao servidor e provoca o carregamento de uma nova página HTML.
+
 ### v0.2.0 — Sorteio e palavra oculta
 
 Nesta versão, o PHP passou a sortear uma palavra e gerar automaticamente sua representação oculta.
@@ -70,3 +87,9 @@ Primeira interface visual do jogo.
 O servidor agora sorteia uma palavra, apresenta sua dica e gera automaticamente a representação oculta.
 
 ![Evidência da versão 0.2.0](docs/evidencias/v0.2.0.png)
+
+### v0.3.0
+
+Primeira versão interativa. O jogador pode escolher letras e acompanhar os acertos e erros processados pelo PHP.
+
+![Evidência da versão 0.3.0](docs/evidencias/v0.3.0.png)
