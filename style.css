@@ -1,0 +1,105 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: #eef2f7;
+    color: #24303f;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 5px;
+
+    font-size: 2.5rem;
+}
+
+.abordagem {
+    margin-top: 0;
+
+    color: #667085;
+}
+
+.jogo {
+    margin-top: 25px;
+    padding: 30px;
+
+    background-color: #ffffff;
+
+    border-radius: 16px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.forca pre {
+    display: inline-block;
+
+    margin: 0;
+    padding: 20px 30px;
+
+    text-align: left;
+
+    background-color: #111827;
+    color: #f9fafb;
+
+    border-radius: 10px;
+
+    font-size: 1.2rem;
+    line-height: 1.15;
+}
+
+.mensagem {
+    margin-top: 25px;
+
+    font-weight: bold;
+}
+
+.palavra {
+    margin: 25px 0;
+
+    font-size: 2.2rem;
+    font-weight: bold;
+
+    letter-spacing: 6px;
+}
+
+button {
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #2563eb;
+    color: #ffffff;
+
+    font-weight: bold;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+footer {
+    margin-top: 15px;
+
+    color: #667085;
+
+    font-size: 0.85rem;
+}
