@@ -196,14 +196,29 @@ footer {
     border: 2px solid #fda29b;
 }
 
-.partida-encerrada {
-    margin-top: 20px;
-    padding: 12px;
+.form-novo-jogo {
+    margin-top: 25px;
+}
 
-    background-color: #f2f4f7;
-    color: #475467;
+.botao-novo-jogo {
+    min-width: 180px;
+    padding: 12px 24px;
 
+    border: none;
     border-radius: 8px;
 
-    font-size: 0.9rem;
+    background-color: #2563eb;
+    color: #ffffff;
+
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.botao-novo-jogo:hover {
+    background-color: #1d4ed8;
+}
+
+.botao-novo-jogo:active {
+    transform: scale(0.98);
 }

@@ -18,6 +18,22 @@ Demonstrar o desenvolvimento incremental de uma aplicação utilizando:
 
 ## Versão atual
 
+### v0.5.0 — Reinicialização da partida
+
+Nesta versão, foi adicionada a possibilidade de iniciar uma nova partida diretamente pela interface.
+
+Funcionalidades presentes:
+
+- botão para trocar a palavra durante a partida;
+- botão para jogar novamente após vitória ou derrota;
+- reinicialização das letras tentadas;
+- reinicialização da quantidade de erros;
+- sorteio de uma nova palavra;
+- retorno do estado da partida para jogando;
+- aplicação do padrão POST, Redirect e GET.
+
+A reinicialização é processada totalmente no back-end pelo PHP.
+
 ### v0.4.0 — Ciclo completo da partida
 
 Nesta versão, foram implementadas as condições necessárias para finalizar uma partida.
@@ -115,3 +131,9 @@ Primeira versão interativa. O jogador pode escolher letras e acompanhar os acer
 O jogo agora identifica vitória e derrota, apresenta o desenho progressivo da forca e bloqueia novas tentativas após o encerramento.
 
 ![Evidência da versão 0.4.0](docs/evidencias/v0.4.0.png)
+
+### v0.5.0
+
+O usuário agora pode reiniciar o jogo ou trocar a palavra diretamente pela interface.
+
+![Evidência da versão 0.5.0](docs/evidencias/v0.5.0.png)

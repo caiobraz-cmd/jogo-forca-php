@@ -95,6 +95,19 @@ if (!isset($_SESSION['status'])) {
     $_SESSION['status'] = 'jogando';
 }
 
+/*
+ * Reinicia a partida quando o botão Nova partida é enviado.
+ */
+if (
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+    && isset($_POST['novo_jogo'])
+) {
+    iniciarJogo($palavras);
+
+    header('Location: index.php');
+    exit;
+}
+
 $mensagem = 'Escolha uma letra para realizar uma tentativa.';
 $classeMensagem = 'mensagem';
 
@@ -344,12 +357,19 @@ FORCA
             <?php endif; ?>
         </p>
 
-        <?php if ($status !== 'jogando'): ?>
-            <p class="partida-encerrada">
-                Partida encerrada. A opção de iniciar uma nova
-                partida será adicionada na próxima versão.
-            </p>
-        <?php endif; ?>
+<form method="POST" class="form-novo-jogo">
+    <button
+        type="submit"
+        name="novo_jogo"
+        value="1"
+        class="botao-novo-jogo"
+    >
+        <?= $status === 'jogando'
+            ? 'Trocar palavra'
+            : 'Jogar novamente'
+        ?>
+    </button>
+</form>
     </section>
 
     <footer>
