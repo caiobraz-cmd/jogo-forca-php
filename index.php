@@ -2,7 +2,7 @@
 
 session_start();
 
-$versao = '0.3.0';
+$versao = '0.4.0';
 
 $palavras = [
     'COMPUTADOR' => 'Máquina utilizada para processar informações',
@@ -23,10 +23,11 @@ function iniciarJogo(array $palavras): void
     $_SESSION['palavra'] = $palavraSorteada;
     $_SESSION['dica'] = $palavras[$palavraSorteada];
     $_SESSION['letras_tentadas'] = [];
+    $_SESSION['status'] = 'jogando';
 }
 
 /**
- * Monta a palavra mostrando somente as letras acertadas.
+ * Monta a palavra mostrando apenas as letras acertadas.
  */
 function montarPalavraOculta(
     string $palavra,
@@ -46,7 +47,7 @@ function montarPalavraOculta(
 }
 
 /**
- * Conta quantas letras incorretas foram tentadas.
+ * Conta as letras incorretas escolhidas pelo jogador.
  */
 function contarErros(
     string $palavra,
@@ -63,28 +64,51 @@ function contarErros(
     return $erros;
 }
 
+/**
+ * Verifica se todas as letras da palavra foram reveladas.
+ */
+function verificarVitoria(
+    string $palavra,
+    array $letrasTentadas
+): bool {
+    foreach (str_split($palavra) as $letra) {
+        if (!in_array($letra, $letrasTentadas, true)) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 if (!isset($_SESSION['palavra'])) {
     iniciarJogo($palavras);
 }
 
 /*
- * Evita problemas caso a sessão tenha sido criada
- * antes da versão que adicionou as letras tentadas.
+ * Compatibilidade com sessões criadas nas versões anteriores.
  */
 if (!isset($_SESSION['letras_tentadas'])) {
     $_SESSION['letras_tentadas'] = [];
 }
 
+if (!isset($_SESSION['status'])) {
+    $_SESSION['status'] = 'jogando';
+}
+
 $mensagem = 'Escolha uma letra para realizar uma tentativa.';
 $classeMensagem = 'mensagem';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['letra'])) {
+if (
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+    && isset($_POST['letra'])
+    && $_SESSION['status'] === 'jogando'
+) {
     $letra = strtoupper(trim($_POST['letra']));
 
     $letraValida = preg_match('/^[A-Z]$/', $letra);
 
     if (!$letraValida) {
-        $mensagem = 'A tentativa enviada não é uma letra válida.';
+        $mensagem = 'A tentativa enviada não é válida.';
         $classeMensagem = 'mensagem erro';
     } elseif (
         in_array(
@@ -112,6 +136,30 @@ $palavra = $_SESSION['palavra'];
 $dica = $_SESSION['dica'];
 $letrasTentadas = $_SESSION['letras_tentadas'];
 
+$erros = contarErros(
+    $palavra,
+    $letrasTentadas
+);
+
+$venceu = verificarVitoria(
+    $palavra,
+    $letrasTentadas
+);
+
+if ($venceu) {
+    $_SESSION['status'] = 'venceu';
+
+    $mensagem = 'Parabéns! Você descobriu a palavra.';
+    $classeMensagem = 'mensagem sucesso mensagem-final';
+} elseif ($erros >= 6) {
+    $_SESSION['status'] = 'perdeu';
+
+    $mensagem = "Você perdeu! A palavra era {$palavra}.";
+    $classeMensagem = 'mensagem erro mensagem-final';
+}
+
+$status = $_SESSION['status'];
+
 $palavraOculta = montarPalavraOculta(
     $palavra,
     $letrasTentadas
@@ -119,12 +167,72 @@ $palavraOculta = montarPalavraOculta(
 
 $quantidadeLetras = strlen($palavra);
 
-$erros = contarErros(
-    $palavra,
-    $letrasTentadas
-);
-
 $alfabeto = range('A', 'Z');
+
+$estagiosForca = [
+    0 => <<<'FORCA'
+ +---+
+ |   |
+     |
+     |
+     |
+=========
+FORCA,
+
+    1 => <<<'FORCA'
+ +---+
+ |   |
+ O   |
+     |
+     |
+=========
+FORCA,
+
+    2 => <<<'FORCA'
+ +---+
+ |   |
+ O   |
+ |   |
+     |
+=========
+FORCA,
+
+    3 => <<<'FORCA'
+ +---+
+ |   |
+ O   |
+/|   |
+     |
+=========
+FORCA,
+
+    4 => <<<'FORCA'
+ +---+
+ |   |
+ O   |
+/|\  |
+     |
+=========
+FORCA,
+
+    5 => <<<'FORCA'
+ +---+
+ |   |
+ O   |
+/|\  |
+/    |
+=========
+FORCA,
+
+    6 => <<<'FORCA'
+ +---+
+ |   |
+ O   |
+/|\  |
+/ \  |
+=========
+FORCA
+];
 
 ?>
 <!DOCTYPE html>
@@ -152,16 +260,9 @@ $alfabeto = range('A', 'Z');
         </p>
     </header>
 
-    <section class="jogo">
+    <section class="jogo <?= htmlspecialchars($status) ?>">
         <div class="forca">
-            <pre>
- +---+
- |   |
-     |
-     |
-     |
-=========
-            </pre>
+            <pre><?= htmlspecialchars($estagiosForca[$erros]) ?></pre>
         </div>
 
         <p class="dica">
@@ -174,7 +275,13 @@ $alfabeto = range('A', 'Z');
         </p>
 
         <p class="palavra">
-            <?= htmlspecialchars($palavraOculta) ?>
+            <?php if ($status === 'perdeu'): ?>
+                <?= htmlspecialchars(
+                    implode(' ', str_split($palavra))
+                ) ?>
+            <?php else: ?>
+                <?= htmlspecialchars($palavraOculta) ?>
+            <?php endif; ?>
         </p>
 
         <div class="informacoes">
@@ -185,7 +292,7 @@ $alfabeto = range('A', 'Z');
 
             <p>
                 Erros:
-                <strong><?= $erros ?></strong>
+                <strong><?= $erros ?> de 6</strong>
             </p>
         </div>
 
@@ -197,6 +304,8 @@ $alfabeto = range('A', 'Z');
                     $letrasTentadas,
                     true
                 );
+
+                $partidaEncerrada = $status !== 'jogando';
 
                 $classeLetra = '';
 
@@ -214,7 +323,9 @@ $alfabeto = range('A', 'Z');
                     name="letra"
                     value="<?= htmlspecialchars($letra) ?>"
                     class="<?= htmlspecialchars($classeLetra) ?>"
-                    <?= $letraJaTentada ? 'disabled' : '' ?>
+                    <?= (
+                        $letraJaTentada || $partidaEncerrada
+                    ) ? 'disabled' : '' ?>
                 >
                     <?= htmlspecialchars($letra) ?>
                 </button>
@@ -232,6 +343,13 @@ $alfabeto = range('A', 'Z');
                 nenhuma
             <?php endif; ?>
         </p>
+
+        <?php if ($status !== 'jogando'): ?>
+            <p class="partida-encerrada">
+                Partida encerrada. A opção de iniciar uma nova
+                partida será adicionada na próxima versão.
+            </p>
+        <?php endif; ?>
     </section>
 
     <footer>

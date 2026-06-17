@@ -18,6 +18,22 @@ Demonstrar o desenvolvimento incremental de uma aplicação utilizando:
 
 ## Versão atual
 
+### v0.4.0 — Ciclo completo da partida
+
+Nesta versão, foram implementadas as condições necessárias para finalizar uma partida.
+
+Funcionalidades presentes:
+
+- desenho progressivo da forca;
+- limite máximo de seis erros;
+- verificação automática de vitória;
+- verificação automática de derrota;
+- revelação da palavra em caso de derrota;
+- bloqueio do teclado após o fim da partida;
+- armazenamento do estado da partida na sessão.
+
+O jogo agora possui um ciclo principal completo, desde o sorteio da palavra até a vitória ou derrota do jogador.
+
 ### v0.3.0 — Tentativas de letras
 
 Nesta versão, o usuário passou a interagir com o jogo por meio de formulários HTML processados pelo PHP.
@@ -93,3 +109,9 @@ O servidor agora sorteia uma palavra, apresenta sua dica e gera automaticamente 
 Primeira versão interativa. O jogador pode escolher letras e acompanhar os acertos e erros processados pelo PHP.
 
 ![Evidência da versão 0.3.0](docs/evidencias/v0.3.0.png)
+
+### v0.4.0
+
+O jogo agora identifica vitória e derrota, apresenta o desenho progressivo da forca e bloqueia novas tentativas após o encerramento.
+
+![Evidência da versão 0.4.0](docs/evidencias/v0.4.0.png)
