@@ -101,13 +101,17 @@ h1 {
 .informacoes {
     display: flex;
     justify-content: center;
-    gap: 30px;
+    flex-wrap: wrap;
+    gap: 10px 25px;
 
     margin-bottom: 20px;
 
     color: #667085;
 }
 
+.informacoes p {
+    margin: 0;
+}
 .teclado {
     display: grid;
     grid-template-columns: repeat(
@@ -221,4 +225,26 @@ footer {
 
 .botao-novo-jogo:active {
     transform: scale(0.98);
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 3px;
+}
+
+.jogo.venceu {
+    border: 2px solid #75e0a7;
+}
+
+.jogo.perdeu {
+    border: 2px solid #fda29b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto;
+        transition: none;
+    }
 }

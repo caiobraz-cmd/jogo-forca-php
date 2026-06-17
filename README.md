@@ -1,110 +1,88 @@
 # Jogo da Forca com PHP
 
-Jogo da forca desenvolvido utilizando PHP e HTML.
+Jogo da forca desenvolvido com PHP, HTML e CSS, sem utilização de banco de dados ou JavaScript.
 
-Nesta abordagem, o processamento da partida será realizado no back-end. Cada tentativa do jogador será enviada ao servidor, processada pelo PHP e devolvida como uma nova página HTML.
+Nesta abordagem, o sorteio da palavra, o processamento das tentativas, a verificação de vitória e derrota e o estado da partida são controlados no back-end.
 
 ## Objetivo
 
-Demonstrar o desenvolvimento incremental de uma aplicação utilizando:
+Demonstrar o desenvolvimento incremental de uma aplicação web utilizando:
 
-- PHP;
-- HTML;
-- CSS;
-- Git;
-- GitHub;
-- versionamento semântico;
-- entregas de valor.
+* PHP;
+* HTML;
+* CSS;
+* sessões;
+* formulários;
+* Git;
+* GitHub;
+* versionamento semântico;
+* entregas de valor.
 
-## Versão atual
+## Como funciona
 
-### v0.5.0 — Reinicialização da partida
+As informações da partida são armazenadas na sessão do PHP.
 
-Nesta versão, foi adicionada a possibilidade de iniciar uma nova partida diretamente pela interface.
+Quando o jogador escolhe uma letra:
 
-Funcionalidades presentes:
+1. o navegador envia um formulário pelo método POST;
+2. o PHP recebe e valida a tentativa;
+3. o estado da partida é atualizado no servidor;
+4. o navegador é redirecionado para a página inicial;
+5. o servidor gera uma nova página HTML com o resultado.
 
-- botão para trocar a palavra durante a partida;
-- botão para jogar novamente após vitória ou derrota;
-- reinicialização das letras tentadas;
-- reinicialização da quantidade de erros;
-- sorteio de uma nova palavra;
-- retorno do estado da partida para jogando;
-- aplicação do padrão POST, Redirect e GET.
+O fluxo principal é:
 
-A reinicialização é processada totalmente no back-end pelo PHP.
+`Navegador → POST → PHP → Redirecionamento → Nova página HTML`
 
-### v0.4.0 — Ciclo completo da partida
+Cada tentativa provoca uma requisição ao servidor e um novo carregamento da página.
 
-Nesta versão, foram implementadas as condições necessárias para finalizar uma partida.
+## Tecnologias
 
-Funcionalidades presentes:
-
-- desenho progressivo da forca;
-- limite máximo de seis erros;
-- verificação automática de vitória;
-- verificação automática de derrota;
-- revelação da palavra em caso de derrota;
-- bloqueio do teclado após o fim da partida;
-- armazenamento do estado da partida na sessão.
-
-O jogo agora possui um ciclo principal completo, desde o sorteio da palavra até a vitória ou derrota do jogador.
-
-### v0.3.0 — Tentativas de letras
-
-Nesta versão, o usuário passou a interagir com o jogo por meio de formulários HTML processados pelo PHP.
-
-Funcionalidades presentes:
-
-- teclado com as letras do alfabeto;
-- envio das tentativas pelo método POST;
-- armazenamento das tentativas na sessão;
-- revelação das letras corretas;
-- contagem de tentativas incorretas;
-- bloqueio visual das letras já utilizadas;
-- mensagens de acerto e erro;
-- listagem das letras tentadas.
-
-Cada tentativa é enviada ao servidor e provoca o carregamento de uma nova página HTML.
-
-### v0.2.0 — Sorteio e palavra oculta
-
-Nesta versão, o PHP passou a sortear uma palavra e gerar automaticamente sua representação oculta.
-
-Funcionalidades presentes:
-
-- lista de palavras e dicas;
-- sorteio de uma palavra pelo PHP;
-- armazenamento da palavra na sessão;
-- exibição da dica;
-- geração automática dos traços;
-- exibição da quantidade de letras;
-- manutenção da palavra ao atualizar a página.
-
-A seleção e a validação das letras serão adicionadas nas próximas versões.
-
-### v0.1.0 — Primeira interface
-
-Primeira entrega visual do projeto.
-
-Funcionalidades presentes:
-
-- página inicial;
-- título do jogo;
-- representação inicial da forca;
-- representação visual da palavra oculta;
-- identificação da abordagem em PHP;
-- exibição da versão atual.
-
-A interação com o jogo será implementada nas próximas versões.
+* PHP;
+* HTML5;
+* CSS3;
+* sessão do PHP;
+* Git e GitHub.
 
 ## Como executar
 
-1. Coloque o projeto dentro da pasta `htdocs` do XAMPP.
-2. Inicie o Apache pelo painel do XAMPP.
-3. Acesse:
+1. Instale ou abra o XAMPP.
+2. Coloque o projeto dentro da pasta `htdocs`.
+3. Inicie o Apache.
+4. Acesse:
 
 `http://localhost/jogo-forca-php/`
+
+## Funcionalidades
+
+* sorteio de palavras;
+* dicas;
+* palavra oculta;
+* teclado de letras;
+* validação das tentativas;
+* letras corretas e incorretas;
+* desenho progressivo da forca;
+* limite de seis erros;
+* vitória e derrota;
+* reinicialização da partida;
+* armazenamento da partida em sessão;
+* mensagens temporárias;
+* prevenção de reenvio de formulários;
+* interface responsiva;
+* recursos básicos de acessibilidade.
+
+## Versionamento
+
+O projeto foi construído por entregas incrementais seguindo versionamento semântico.
+
+| Versão | Entrega                                 |
+| ------ | --------------------------------------- |
+| v0.1.0 | Primeira interface visual               |
+| v0.2.0 | Sorteio da palavra e geração dos traços |
+| v0.3.0 | Tentativas e revelação das letras       |
+| v0.4.0 | Vitória, derrota e forca progressiva    |
+| v0.5.0 | Reinicialização da partida              |
+| v1.0.0 | Primeira versão estável                 |
 
 ## Evidências da evolução
 
@@ -112,28 +90,38 @@ A interação com o jogo será implementada nas próximas versões.
 
 Primeira interface visual do jogo.
 
-![Evidência da versão 0.1.0](docs/evidencias/v0.1.0.png)
+![Versão 0.1.0](docs/evidencias/v0.1.0.png)
 
 ### v0.2.0
 
-O servidor agora sorteia uma palavra, apresenta sua dica e gera automaticamente a representação oculta.
+Sorteio da palavra, dica e geração automática dos traços.
 
-![Evidência da versão 0.2.0](docs/evidencias/v0.2.0.png)
+![Versão 0.2.0](docs/evidencias/v0.2.0.png)
 
 ### v0.3.0
 
-Primeira versão interativa. O jogador pode escolher letras e acompanhar os acertos e erros processados pelo PHP.
+Primeira versão interativa com tentativas processadas pelo PHP.
 
-![Evidência da versão 0.3.0](docs/evidencias/v0.3.0.png)
+![Versão 0.3.0](docs/evidencias/v0.3.0.png)
 
 ### v0.4.0
 
-O jogo agora identifica vitória e derrota, apresenta o desenho progressivo da forca e bloqueia novas tentativas após o encerramento.
+Ciclo completo com vitória, derrota e desenho progressivo.
 
-![Evidência da versão 0.4.0](docs/evidencias/v0.4.0.png)
+![Versão 0.4.0](docs/evidencias/v0.4.0.png)
 
 ### v0.5.0
 
-O usuário agora pode reiniciar o jogo ou trocar a palavra diretamente pela interface.
+Possibilidade de reiniciar a partida pela interface.
 
-![Evidência da versão 0.5.0](docs/evidencias/v0.5.0.png)
+![Versão 0.5.0](docs/evidencias/v0.5.0.png)
+
+### v1.0.0
+
+Primeira versão estável, documentada e preparada para apresentação.
+
+![Versão 1.0.0](docs/evidencias/v1.0.0.png)
+
+## Versão atual
+
+`v1.0.0`
